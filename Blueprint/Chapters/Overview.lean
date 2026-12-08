@@ -113,6 +113,6 @@ The argument in {citet janson}[] uses {bpref "ESeminorm"}[seminorms], which are 
 quasinorms when the constant $`C = 1`. It's a theorem that every $`C`-quasinorm is equivalent to a
 seminorm raised to the power $`p` such that $`(2 C) ^ p = 2`.
 
-{blueprint_decl aokiRolewicz_equiv_pow}
+{blueprint_decl EQuasinorm.aokiRolewicz_equiv_pow}
 
 # Extending from the intersection to the closure
