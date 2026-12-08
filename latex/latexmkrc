@@ -12,6 +12,7 @@ use File::Compare;
 # Root name of the .tex file => attachment path inside ~/Zotero/storage.
 %zotero_attachment = (
   'jInfNorm_le_discreteK' => 'C6EP682A/jInfNorm_le_discreteK.pdf',
+  'discreteK_le_jInfNorm' => 'LI9BMV3Q/discreteK_le_jInfNorm.pdf',
 );
 
 $success_cmd = 'internal copy_to_zotero %R %D';
