@@ -409,11 +409,13 @@ lemma knorm_of_mem_Ω : ∀ θ, θ ∈ Ω T A B cα₀ cα →
 
 include hMα hA₀ hA₁
 
-/-- Lemma 2, part 1, direction (ii) → (i). It uses {name}`jInfNorm_le_discreteKMethod`, hence the
-solidity hypotheses on the source couples. -/
+/-- Lemma 2, part 1, direction (ii) → (i). It uses {name}`jInfNorm_le_discreteKMethod`, hence
+$`θ_i ∈ (0,1)` and the solidity of the source couples. Solidity of $`B` is needed to bound
+$`‖T a‖` through multisubadditivity, and without $`θ_0 ≥ 0` the statement fails for $`T = 0`. -/
 @[blueprint
   (proofUses := [jInfNorm_le_discreteKMethod, EQuasinorm.discreteKMethod_equiv_kmethod])]
-lemma mem_Ω_of_enorm_le_prod : ∀ θ,
+lemma mem_Ω_of_enorm_le_prod [Modulus.IsDecomposable β M] [B.fst.IsSolid] [B.snd.IsSolid]
+    (θ : ι → ℝ) (hθ : ∀ i, θ i ∈ Ioo 0 1) (hθ₀ : 0 ≤ cα₀ + ∑ i, cα i * θ i) :
     (let θ₀ := cα₀ + ∑ i, cα i * θ i
     ∃ C : ℝ≥0∞, C < ∞ ∧
     ∀ (a : (i : ι) → α i), (∀ i, a i ∈ (A i).inf.finiteLocus) →
@@ -425,13 +427,15 @@ lemma mem_Ω_of_enorm_le_prod : ∀ θ,
 /-- Lemma 2, part 1. -/
 @[blueprint
   (proofUses := [enorm_le_prod_of_mem_Ω, mem_Ω_of_enorm_le_prod])]
-lemma mem_Ω_iff : ∀ θ, θ ∈ Ω T A B cα₀ cα ↔
+lemma mem_Ω_iff [Modulus.IsDecomposable β M] [B.fst.IsSolid] [B.snd.IsSolid]
+    (θ : ι → ℝ) (hθ : ∀ i, θ i ∈ Ioo 0 1) (hθ₀ : 0 ≤ cα₀ + ∑ i, cα i * θ i) :
+    θ ∈ Ω T A B cα₀ cα ↔
     let θ₀ := cα₀ + ∑ i, cα i * θ i
     ∃ C : ℝ≥0∞, C < ∞ ∧
     ∀ (a : (i : ι) → α i), (∀ i, a i ∈ (A i).inf.finiteLocus) →
     ‖T a‖ₑ[B.kMethod θ₀ ∞] ≤
     C * ∏ i, ‖a i‖ₑ[(A i).fst] ^ (1 - θ i : ℝ) * ‖a i‖ₑ[(A i).snd] ^ (θ i : ℝ) :=
-  fun θ ↦ ⟨enorm_le_prod_of_mem_Ω T A B cα₀ cα θ, mem_Ω_of_enorm_le_prod T A B cα₀ cα θ⟩
+  ⟨enorm_le_prod_of_mem_Ω T A B cα₀ cα θ, mem_Ω_of_enorm_le_prod T A B cα₀ cα θ hθ hθ₀⟩
 
 /-- The set $`Ω` is convex. In particular, if we do not care about the choice of $`q_i`s, then
 $`T` is bounded in the convex hull of the $`(θ_i)_i`s for which it is already known to be bounded.
